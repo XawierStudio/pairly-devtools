@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="553" height="144" viewBox="0 0 553 144">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#e6edf3">
+<text x="16" y="28" xml:space="preserve">$ pairly-devtools node</text>
+<text x="16" y="48" xml:space="preserve">node  linux/x64</text>
+<text x="16" y="68" xml:space="preserve">  <tspan fill="#3fb950">OK</tspan>    Node.js 26 is supported until 2029-04-30</text>
+<text x="16" y="88" xml:space="preserve">        version=v26.12.1  heapLimitMb=2144  memoryLimitMb=none</text>
+<text x="16" y="108" xml:space="preserve"></text>
+<text x="16" y="128" xml:space="preserve">1 ok, 0 warnings, 0 failures</text>
+</g>
+</svg>

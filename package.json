@@ -1,0 +1,52 @@
+{
+  "name": "pairly-devtools",
+  "version": "0.1.0",
+  "description": "Read-only health diagnostics for Node.js, HTTP endpoints, Redis and PostgreSQL.",
+  "license": "MIT",
+  "author": "XawierStudio",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XawierStudio/pairly-devtools.git"
+  },
+  "bugs": "https://github.com/XawierStudio/pairly-devtools/issues",
+  "keywords": [
+    "diagnostics",
+    "health-check",
+    "nodejs",
+    "redis",
+    "postgresql",
+    "cli"
+  ],
+  "bin": {
+    "pairly-devtools": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc && node -e \"fs.chmodSync('dist/src/cli.js',0o755)\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check .",
+    "format": "prettier --write .",
+    "pretest": "npm run build",
+    "test": "node --test \"dist/test/*.test.js\"",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/src/**\" \"dist/test/*.test.js\"",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "redis": "^6.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
+  }
+}

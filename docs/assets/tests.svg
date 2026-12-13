@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="646" height="644" viewBox="0 0 646 644">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#e6edf3">
+<text x="16" y="28" xml:space="preserve">$ npm test</text>
+<text x="16" y="48" xml:space="preserve">✔ http: healthy endpoint exits 0 and hides the query string</text>
+<text x="16" y="68" xml:space="preserve">✔ http: --strict turns warnings into a failure</text>
+<text x="16" y="88" xml:space="preserve">✔ http: server errors, timeouts and refused connections exit 1</text>
+<text x="16" y="108" xml:space="preserve">✔ usage errors exit 2 without echoing arguments</text>
+<text x="16" y="128" xml:space="preserve">✔ json report is written to a private file</text>
+<text x="16" y="148" xml:space="preserve">✔ a report is never written through a symlink or into a missing directory</text>
+<text x="16" y="168" xml:space="preserve">✔ unreachable services fail without leaking the password</text>
+<text x="16" y="188" xml:space="preserve">✔ redis: reports on a live server</text>
+<text x="16" y="208" xml:space="preserve">✔ postgres: reports on a live server</text>
+<text x="16" y="228" xml:space="preserve">✔ node: a supported LTS line without risky settings is ok</text>
+<text x="16" y="248" xml:space="preserve">✔ node: end of life, approaching end of life and odd releases</text>
+<text x="16" y="268" xml:space="preserve">✔ node: disabled TLS verification fails, inspector and heap limit warn</text>
+<text x="16" y="288" xml:space="preserve">✔ http: healthy response, failures and warnings</text>
+<text x="16" y="308" xml:space="preserve">✔ http: a redirect target is reported without its query string</text>
+<text x="16" y="328" xml:space="preserve">✔ http: an expired certificate is a failure</text>
+<text x="16" y="348" xml:space="preserve">✔ safe: a password with a malformed escape is still redacted</text>
+<text x="16" y="368" xml:space="preserve">✔ redis: parses INFO and flags failed persistence</text>
+<text x="16" y="388" xml:space="preserve">✔ postgres: connection pressure and hidden sessions</text>
+<text x="16" y="408" xml:space="preserve">✔ safe: URLs and errors never carry credentials</text>
+<text x="16" y="428" xml:space="preserve">✔ safe: control characters are removed and long text is capped</text>
+<text x="16" y="448" xml:space="preserve">✔ safe: withTimeout rejects a stalled operation</text>
+<text x="16" y="468" xml:space="preserve">✔ report: markdown escapes server-provided markup</text>
+<text x="16" y="488" xml:space="preserve">ℹ tests 22</text>
+<text x="16" y="508" xml:space="preserve">ℹ suites 0</text>
+<text x="16" y="528" xml:space="preserve">ℹ pass 22</text>
+<text x="16" y="548" xml:space="preserve">ℹ fail 0</text>
+<text x="16" y="568" xml:space="preserve">ℹ cancelled 0</text>
+<text x="16" y="588" xml:space="preserve">ℹ skipped 0</text>
+<text x="16" y="608" xml:space="preserve">ℹ todo 0</text>
+<text x="16" y="628" xml:space="preserve">ℹ duration_ms 687.069291</text>
+</g>
+</svg>

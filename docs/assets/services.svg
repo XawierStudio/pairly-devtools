@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="304" viewBox="0 0 856 304">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#e6edf3">
+<text x="16" y="28" xml:space="preserve">$ pairly-devtools all</text>
+<text x="16" y="48" xml:space="preserve">node  linux/x64</text>
+<text x="16" y="68" xml:space="preserve">  <tspan fill="#3fb950">OK</tspan>    Node.js 26 is supported until 2029-04-30</text>
+<text x="16" y="88" xml:space="preserve">        version=v26.12.1  heapLimitMb=2144  memoryLimitMb=none</text>
+<text x="16" y="108" xml:space="preserve"></text>
+<text x="16" y="128" xml:space="preserve">redis  redis://127.0.0.1:16399</text>
+<text x="16" y="148" xml:space="preserve">  <tspan fill="#3fb950">OK</tspan>    Memory usage 2% of maxmemory</text>
+<text x="16" y="168" xml:space="preserve">        version=7.4.8  pingMedianMs=0.55  usedMemory=1.09M  connectedClients=1  uptimeDays=0</text>
+<text x="16" y="188" xml:space="preserve"></text>
+<text x="16" y="208" xml:space="preserve">postgres  postgres://127.0.0.1:15499/postgres</text>
+<text x="16" y="228" xml:space="preserve">  <tspan fill="#3fb950">OK</tspan>    Connections at 1% of non-reserved connections</text>
+<text x="16" y="248" xml:space="preserve">        version=18.7  statsQueryMs=13.19  connections=1/97  databaseSizeMb=7.6  cacheHitRatio=95.2</text>
+<text x="16" y="268" xml:space="preserve"></text>
+<text x="16" y="288" xml:space="preserve">3 ok, 0 warnings, 0 failures</text>
+</g>
+</svg>
