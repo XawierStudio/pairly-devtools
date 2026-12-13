@@ -9,7 +9,7 @@ Snapshot of **pairly-devtools only**, taken 2026-12-13 at the first push of the 
 | Coverage, with live services | 94.7% lines, 83.7% branches, 87.8% functions                                 | `npm run test:coverage`                                            |
 | Dependency audit             | `npm audit`: 0 known vulnerabilities                                         | `npm audit`                                                        |
 | Security audit               | No independent audit has been done                                           |                                                                    |
-| CI and CodeQL                | Both passed on `bacce06` (Node.js 22, 24, 26)                                | [Actions](https://github.com/XawierStudio/pairly-devtools/actions) |
+| CI and CodeQL                | Both pass on `main` (Node.js 22, 24, 26)                                     | [Actions](https://github.com/XawierStudio/pairly-devtools/actions) |
 | Public history               | Started 2026-12-13; 0 stars and 0 forks at that time                         | [API](https://api.github.com/repos/XawierStudio/pairly-devtools)   |
 | npm                          | Not published                                                                | `npm view pairly-devtools`                                         |
 | Releases                     | None                                                                         | Releases page                                                      |
