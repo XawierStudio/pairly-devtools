@@ -70,6 +70,7 @@ test('usage errors exit 2 without echoing arguments', async () => {
     ['node', '--timeout', '0'],
     ['node', '--format', 'xml'],
     ['all', '--redis-env', 'MISSING_VARIABLE'],
+    ['http', 'https://u:hunter2@example.com'],
   ]) {
     const { code, stdout, stderr } = await cli(args);
     assert.equal(code, 2, args.join(' '));
@@ -102,9 +103,9 @@ test('a report is never written through a symlink or into a missing directory', 
     await writeFile(target, 'keep');
     await symlink(target, link);
     for (const output of [link, join(dir, 'missing', 'r.txt')]) {
-      const { code, stdout, stderr } = await cli(['node', '--output', output]);
+      const { code, stdout, stderr } = await cli(['http', base, '--output', output]);
       assert.equal(code, 2);
-      assert.match(stdout, /Node\.js/);
+      assert.match(stdout, /HTTP 200/);
       assert.match(stderr, /could not write the report/);
     }
     assert.equal(await readFile(target, 'utf8'), 'keep');

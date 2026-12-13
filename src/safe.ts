@@ -13,7 +13,8 @@ export function safeUrl(value: string): string {
     const url = new URL(value);
     // An unencoded / ? # in a password makes part of it parse as port and path.
     const web = url.protocol === 'http:' || url.protocol === 'https:';
-    if (!web && value.includes('@') && !url.username && !url.password) return '(unparseable URL)';
+    if ((!web || url.port) && value.includes('@') && !url.username && !url.password)
+      return '(unparseable URL)';
     return clean(`${url.protocol}//${url.host}${url.pathname}`);
   } catch {
     return '(unparseable URL)';

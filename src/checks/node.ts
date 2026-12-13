@@ -49,14 +49,14 @@ export function evaluateNode(snapshot: NodeSnapshot): Finding[] {
   if (env.NODE_TLS_REJECT_UNAUTHORIZED === '0') {
     findings.push(fail('NODE_TLS_REJECT_UNAUTHORIZED=0 disables TLS certificate verification'));
   }
-  if (/--inspect/.test(env.NODE_OPTIONS ?? '')) {
+  if (/(^|\s)--inspect(-brk|-wait)?(=|\s|$)/.test(env.NODE_OPTIONS ?? '')) {
     findings.push(warn('NODE_OPTIONS enables the inspector, anyone who can reach it can run code'));
   }
   return findings;
 }
 
 /** Describes the runtime this CLI runs in, so run it where the application runs. */
-export function checkNode(): CheckResult {
+export function checkNode(env: NodeSnapshot['env']): CheckResult {
   const mb = (bytes: number) => Math.round(bytes / 1024 / 1024);
   // 0 or an absurdly large number both mean "no limit".
   const constrained = process.constrainedMemory?.() ?? 0;
@@ -66,7 +66,7 @@ export function checkNode(): CheckResult {
     now: new Date(),
     heapLimitMb: mb(getHeapStatistics().heap_size_limit),
     constrainedMb,
-    env: process.env,
+    env,
   };
 
   return {

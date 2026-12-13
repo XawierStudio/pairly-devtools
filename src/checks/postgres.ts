@@ -48,7 +48,7 @@ const STATS_QUERY = `
        FROM pg_stat_database WHERE datname = current_database()) AS cache_hit_ratio,
     (SELECT count(*)::int FROM pg_stat_activity
       WHERE backend_type = 'client backend'
-         OR (backend_type IS NULL AND datid IS NOT NULL)) AS connections,
+         OR (backend_type IS NULL AND datid IS NOT NULL AND usesysid IS NOT NULL)) AS connections,
     (SELECT count(*)::int FROM pg_stat_activity
       WHERE state LIKE 'idle in transaction%'
         AND state_change < now() - interval '60 seconds') AS idle_in_transaction,
@@ -102,7 +102,11 @@ export async function checkPostgres(url: string, timeoutMs: number): Promise<Che
     result.findings = [fail(`PostgreSQL check failed: ${safeError(error, url)}`)];
   } finally {
     // end() can hang on a half-open socket; do not let it outlive the check.
-    if (client) await withTimeout(client.end(), 1000).catch(() => {});
+    if (client) {
+      // Giving up on end() is not enough: the open socket would keep the process alive.
+      const { connection } = client as unknown as { connection: { stream: { destroy(): void } } };
+      await withTimeout(client.end(), 1000).catch(() => connection.stream.destroy());
+    }
   }
   return result;
 }

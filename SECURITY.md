@@ -9,9 +9,11 @@ on GitHub. Only the latest version receives fixes.
 ## Design
 
 - Read-only. PostgreSQL queries run in a `READ ONLY` transaction with `statement_timeout`. Redis
-  receives `PING` and `INFO`, plus the client library's `HELLO`,
-  `CLIENT SETINFO` and, for a non-zero database, `SELECT`.
-- Connection strings come from environment variables only.
+  receives `PING` and `INFO`, plus the client library's `AUTH`, `CLIENT SETINFO` and,
+  for a non-zero database, `SELECT`.
+- Connection strings come from environment variables only, and HTTP URLs with credentials are
+  refused.
+- TLS certificates are verified even if `NODE_TLS_REJECT_UNAUTHORIZED=0` is set.
 - Reports contain no userinfo, query string or fragment, and error messages have the connection
   string and password removed. PostgreSQL error
   messages can still name the database role.

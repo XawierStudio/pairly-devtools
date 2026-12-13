@@ -49,5 +49,9 @@ export function render(results: CheckResult[], format: Format, color = false): s
 
 /** Server-provided text must not become markup in a pasted report. */
 function escape(text: string): string {
-  return text.replace(/[\\`*_[\]<>|@#]/g, '\\$&');
+  // GitHub turns bare URLs into links, so they are defanged first.
+  return text
+    .replace(/:\/\//g, '[:]//')
+    .replace(/www\./gi, 'www[.]')
+    .replace(/[\\`*_~[\]<>|@#]/g, '\\$&');
 }

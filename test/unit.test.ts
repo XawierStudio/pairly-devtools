@@ -108,6 +108,7 @@ test('safe: URLs and errors never carry credentials', () => {
   const message = safeError(new Error(`cannot use ${url} with p@ss or p%40ss`), url);
   assert.doesNotMatch(message, /p@ss|p%40ss|admin/);
   assert.equal(safeUrl('not a url with secret'), '(unparseable URL)');
+  assert.equal(safeUrl('https://admin:1234/secret@host'), '(unparseable URL)');
 });
 
 test('safe: control characters are removed and long text is capped', () => {

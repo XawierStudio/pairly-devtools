@@ -13,9 +13,8 @@ any other warning).
 - run: node dist/src/cli.js http https://example.com --strict
 ```
 
-**Incident first look.** `pairly-devtools all https://example.com` gives runtime, endpoint, Redis
-and, when their URL variables are set, Redis and PostgreSQL
-state in one place.
+**Incident first look.** `pairly-devtools all https://example.com` gives runtime and endpoint state and, when their URL variables are
+set, Redis and PostgreSQL state in one place.
 
 **Attaching context to an issue.** `--format markdown` produces a report to paste after reviewing
 the hostnames in it.

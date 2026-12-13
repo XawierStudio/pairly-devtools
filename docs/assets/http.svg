@@ -7,7 +7,7 @@
 <text x="16" y="88" xml:space="preserve">  <tspan fill="#3fb950">OK</tspan>    TLS certificate valid for 71 more days</text>
 <text x="16" y="108" xml:space="preserve">  <tspan fill="#d29922">WARN</tspan>  Missing Strict-Transport-Security header</text>
 <text x="16" y="128" xml:space="preserve">  <tspan fill="#d29922">WARN</tspan>  Missing X-Content-Type-Options: nosniff header</text>
-<text x="16" y="148" xml:space="preserve">        status=200  dnsMs=42.5  tcpMs=45.5  tlsMs=54.2  ttfbMs=68.2</text>
+<text x="16" y="148" xml:space="preserve">        status=200  dnsMs=63.8  tcpMs=66.8  tlsMs=76.6  ttfbMs=94.1</text>
 <text x="16" y="168" xml:space="preserve"></text>
 <text x="16" y="188" xml:space="preserve">http  https://expired.badssl.com/</text>
 <text x="16" y="208" xml:space="preserve">  <tspan fill="#f85149">FAIL</tspan>  Request failed: certificate has expired</text>

@@ -39,13 +39,15 @@ export function evaluateRedis(info: Record<string, string>): Finding[] {
   return findings;
 }
 
-/** Sends PING and INFO, plus the client library handshake (HELLO, CLIENT SETINFO, SELECT). */
+/** Sends PING and INFO, plus the client library handshake (AUTH, CLIENT SETINFO, SELECT). */
 export async function checkRedis(url: string, timeoutMs: number): Promise<CheckResult> {
   const result: CheckResult = { check: 'redis', target: safeUrl(url), metrics: {}, findings: [] };
   let client: ReturnType<typeof createClient> | undefined;
   try {
     client = createClient({
       url,
+      // RESP2 also works with Redis 5 and RESP2-only proxies.
+      RESP: 2,
       maintNotifications: 'disabled',
       socket: { connectTimeout: timeoutMs, reconnectStrategy: false },
     });

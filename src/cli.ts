@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { constants, realpathSync } from 'node:fs';
-import { open } from 'node:fs/promises';
+import { lstat, open } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -85,11 +85,18 @@ export async function run(argv: string[], io: Io): Promise<number> {
       throw new UsageError('this command takes no arguments; set URLs in environment variables');
     }
 
+    for (const url of urls) {
+      const parsed = URL.canParse(url) ? new URL(url) : undefined;
+      if (parsed?.username || parsed?.password) {
+        throw new UsageError('URLs with credentials are not accepted');
+      }
+    }
+
     const http = () => urls.map((url) => checkHttp(url, { timeoutMs, maxTtfbMs }));
     let pending: (CheckResult | Promise<CheckResult>)[];
     switch (command) {
       case 'node':
-        pending = [checkNode()];
+        pending = [checkNode(io.env)];
         break;
       case 'http':
         if (!urls.length) throw new UsageError('http needs at least one URL');
@@ -104,7 +111,7 @@ export async function run(argv: string[], io: Io): Promise<number> {
         pending = [checkPostgres(postgresUrl, timeoutMs)];
         break;
       case 'all':
-        pending = [checkNode(), ...http()];
+        pending = [checkNode(io.env), ...http()];
         if (redisUrl) pending.push(checkRedis(redisUrl, timeoutMs));
         if (postgresUrl) pending.push(checkPostgres(postgresUrl, timeoutMs));
         break;
@@ -114,7 +121,7 @@ export async function run(argv: string[], io: Io): Promise<number> {
     const results = await Promise.all(pending);
 
     let outputFailed = false;
-    if (values.output) {
+    if (values.output !== undefined) {
       try {
         await writeReport(values.output, render(results, format));
         io.stderr('Report written\n');
@@ -129,8 +136,8 @@ export async function run(argv: string[], io: Io): Promise<number> {
       io.stdout(render(results, format, io.color));
     }
     const summary = summarize(results);
-    if (summary.fail > 0 || (values.strict && summary.warn > 0)) return 1;
-    return outputFailed ? 2 : 0;
+    if (outputFailed) return 2;
+    return summary.fail > 0 || (values.strict && summary.warn > 0) ? 1 : 0;
   } catch (error) {
     if (!(error instanceof UsageError)) throw error;
     io.stderr(`pairly-devtools: ${error.message}\nRun pairly-devtools --help for usage.\n`);
@@ -141,6 +148,10 @@ export async function run(argv: string[], io: Io): Promise<number> {
 /** Refuses to follow a symlink, so a planted link cannot redirect the write. */
 async function writeReport(path: string, content: string): Promise<void> {
   const { O_WRONLY, O_CREAT, O_NOFOLLOW = 0 } = constants;
+  // Windows has no O_NOFOLLOW.
+  if ((await lstat(path).catch(() => undefined))?.isSymbolicLink()) {
+    throw Object.assign(new Error('symlink'), { code: 'ELOOP' });
+  }
   const file = await open(path, O_WRONLY | O_CREAT | O_NOFOLLOW, 0o600);
   try {
     // Never chmod a device such as /dev/null.
@@ -193,8 +204,11 @@ if (
   entry &&
   realpathSync(createRequire(import.meta.url).resolve(entry)) === fileURLToPath(import.meta.url)
 ) {
+  const env = { ...process.env };
+  // Certificates are always verified; the node check still reports the setting from the copy.
+  delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
   process.exitCode = await run(process.argv.slice(2), {
-    env: process.env,
+    env,
     stdout: (text) => process.stdout.write(text),
     stderr: (text) => process.stderr.write(text),
     color: process.stdout.isTTY === true && !process.env.NO_COLOR,
